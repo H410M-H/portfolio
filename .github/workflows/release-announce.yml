@@ -1,0 +1,68 @@
+name: release-announce
+
+# Posts the notes of every published release as a discussion in the
+# "Announcements" category. Skips (with a notice) when Discussions or that
+# category do not exist, and when a discussion with the same title is there.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: release-announce-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post release notes to Discussions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+          TAG: ${{ github.event.release.tag_name }}
+          NAME: ${{ github.event.release.name }}
+          BODY: ${{ github.event.release.body }}
+          URL: ${{ github.event.release.html_url }}
+          CATEGORY: Announcements
+        run: |
+          set -euo pipefail
+          title="${REPO} ${NAME:-$TAG} released"
+
+          if ! data="$(gh api graphql \
+              -f query='query($owner:String!,$name:String!){repository(owner:$owner,name:$name){id hasDiscussionsEnabled discussionCategories(first:25){nodes{id name}} discussions(first:50,orderBy:{field:CREATED_AT,direction:DESC}){nodes{title}}}}' \
+              -f owner="$OWNER" -f name="$REPO")"; then
+            echo "::notice::Could not read the repository's discussions; nothing posted."
+            exit 0
+          fi
+
+          if [ "$(jq -r '.data.repository.hasDiscussionsEnabled' <<<"$data")" != "true" ]; then
+            echo "::notice::Discussions are disabled in this repository; nothing posted."
+            exit 0
+          fi
+
+          repo_id="$(jq -r '.data.repository.id' <<<"$data")"
+          category_id="$(jq -r --arg c "$CATEGORY" \
+            '.data.repository.discussionCategories.nodes[] | select(.name == $c) | .id' <<<"$data")"
+          if [ -z "$category_id" ]; then
+            echo "::notice::No \"$CATEGORY\" discussion category; nothing posted."
+            exit 0
+          fi
+
+          if jq -e --arg t "$title" '.data.repository.discussions.nodes[] | select(.title == $t)' \
+              <<<"$data" >/dev/null; then
+            echo "::notice::\"$title\" is already posted."
+            exit 0
+          fi
+
+          printf '%s\n\n---\n\nRelease page: %s\n' "${BODY:-No release notes.}" "$URL" > body.md
+          gh api graphql \
+            -f query='mutation($repo:ID!,$cat:ID!,$title:String!,$body:String!){createDiscussion(input:{repositoryId:$repo,categoryId:$cat,title:$title,body:$body}){discussion{url}}}' \
+            -f repo="$repo_id" -f cat="$category_id" -f title="$title" -F body=@body.md \
+            --jq '.data.createDiscussion.discussion.url'
