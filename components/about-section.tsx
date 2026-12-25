@@ -1,7 +1,7 @@
 "use client"
 
-import { Canvas } from "@react-three/fiber"
-import { Float, Environment, OrbitControls } from "@react-three/drei"
+import { Float, OrbitControls } from "@react-three/drei"
+import SafeCanvas from "@/components/safe-canvas"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -27,12 +27,12 @@ export default function AboutSection() {
           >
             {/* 3D Element as background effect */}
             <div className="absolute inset-0 -z-10">
-              <Canvas>
+              <SafeCanvas desktopOnly>
                 <ambientLight intensity={0.5} />
                 <directionalLight position={[10, 10, 5]} intensity={1} />
                 <Float speed={2} rotationIntensity={0.3} floatIntensity={0.8}>
                   <mesh>
-                    <torusKnotGeometry args={[1, 0.3, 256, 32]} />
+                    <torusKnotGeometry args={[1, 0.3, 96, 16]} />
                     <meshPhysicalMaterial 
                       color="#4F46E5" 
                       metalness={0.4}
@@ -43,8 +43,8 @@ export default function AboutSection() {
                   </mesh>
                 </Float>
                 <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={1.5} />
-                <Environment preset="sunset" />
-              </Canvas>
+                <pointLight position={[-10,-10,-5]} intensity={0.6} color="#f59e0b" />
+              </SafeCanvas>
             </div>
 
             {/* Enlarged Profile Image */}

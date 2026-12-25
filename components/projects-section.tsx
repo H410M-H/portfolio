@@ -1,16 +1,16 @@
 import ProjectCard from "@/components/project-card"
 import { motion } from "framer-motion"
 import { Stars } from "@react-three/drei"
-import { Canvas } from "@react-three/fiber"
+import SafeCanvas from "@/components/safe-canvas"
 
 export default function ProjectsSection() {
   return (
     <section id="projects" className="py-10 relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 -z-10 opacity-10">
-        <Canvas>
-          <Stars radius={100} depth={50} count={500} factor={4} />
-        </Canvas>
+        <SafeCanvas desktopOnly>
+          <Stars radius={100} depth={50} count={180} factor={4} />
+        </SafeCanvas>
       </div>
 
       <div className="container">

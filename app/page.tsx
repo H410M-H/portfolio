@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, useEffect, useMemo } from "react"
-import { Canvas } from "@react-three/fiber"
+import SafeCanvas from "@/components/safe-canvas"
 import { PerspectiveCamera, OrbitControls, ScrollControls } from "@react-three/drei"
 import { motion, useScroll, useTransform } from "framer-motion"
 import GeometricBackground from "@/components/geometric-background"
@@ -79,7 +79,7 @@ export default function Home() {
     <main className="relative min-h-screen">
       {/* 3D Background with Scroll Controls */}
       <div className="fixed inset-0 -z-10">
-        <Canvas>
+        <SafeCanvas>
           <ScrollControls pages={5}>
             <PerspectiveCamera makeDefault position={[0, 0, 3]} />
             <ambientLight intensity={0.5} />
@@ -94,7 +94,7 @@ export default function Home() {
               minPolarAngle={Math.PI/3}
             />
           </ScrollControls>
-        </Canvas>
+        </SafeCanvas>
       </div>
 
       {/* Floating Header with Glass Effect */}
