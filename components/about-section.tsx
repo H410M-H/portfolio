@@ -10,22 +10,20 @@ export default function AboutSection() {
   return (
     <section id="about" className="py-20 bg-gradient-to-b from-indigo-900 to-purple-900 rounded-xl">
       <div className="container mx-auto px-4">
-        <motion.h2 
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="text-4xl font-bold mb-16 text-center bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
         >
           About Me
         </motion.h2>
-        
+
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Full-size image container */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             className="relative h-full w-full flex items-center justify-center"
           >
-            {/* 3D Element as background effect */}
             <div className="absolute inset-0 -z-10">
               <SafeCanvas desktopOnly>
                 <ambientLight intensity={0.5} />
@@ -33,8 +31,8 @@ export default function AboutSection() {
                 <Float speed={2} rotationIntensity={0.3} floatIntensity={0.8}>
                   <mesh>
                     <torusKnotGeometry args={[1, 0.3, 96, 16]} />
-                    <meshPhysicalMaterial 
-                      color="#4F46E5" 
+                    <meshPhysicalMaterial
+                      color="#4F46E5"
                       metalness={0.4}
                       roughness={0.2}
                       emissive="#6366F1"
@@ -47,8 +45,7 @@ export default function AboutSection() {
               </SafeCanvas>
             </div>
 
-            {/* Enlarged Profile Image */}
-            <motion.div 
+            <motion.div
               className="relative h-96 w-96 md:h-full md:w-full max-w-md"
               whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
             >
@@ -73,30 +70,32 @@ export default function AboutSection() {
             <h3 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               Hi, I am Hassaan 👋
             </h3>
-            
+
             <p className="text-lg text-gray-200 leading-relaxed">
-              I am a full-stack developer passionate about crafting modern web experiences. 
-              With <span className="text-purple-300">5+ years</span> of expertise, I bridge the gap between 
-              beautiful interfaces and robust backend systems.
+              I am a full-stack developer building <span className="text-purple-300">Syncbay</span>, a
+              hybrid-compute PaaS live at syncbay.app, and the digital ecosystem and LMS for
+              M. S. Naz High School (MSNS). I work end to end — from database schema design
+              through production deployment — with Next.js, TypeScript and tRPC, and I am
+              developing AegisPay, a Raast-native payment platform.
             </p>
 
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-blue-300">
                 <span className="w-2 h-2 bg-current rounded-full" />
-                <span>React & Next.js Specialist</span>
+                <span>Next.js, React &amp; TypeScript</span>
               </div>
               <div className="flex items-center gap-3 text-purple-300">
                 <span className="w-2 h-2 bg-current rounded-full" />
-                <span>Node.js & TypeScript Expert</span>
+                <span>tRPC, Prisma &amp; PostgreSQL</span>
               </div>
               <div className="flex items-center gap-3 text-indigo-300">
                 <span className="w-2 h-2 bg-current rounded-full" />
-                <span>GCP & Vercel Certified</span>
+                <span>Production on Vercel, AWS &amp; Cloudflare</span>
               </div>
             </div>
 
-            <a href="/resume.pdf" download="Hassaan_Resume.pdf">
-              <Button 
+            <a href="/Hassaan-Azam-CV.pdf" download="Hassaan-Azam-CV.pdf">
+              <Button
                 className="mt-6 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white"
                 size="lg"
               >

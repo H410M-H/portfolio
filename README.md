@@ -1,9 +1,11 @@
-# Hassaan Azam — 3D Full-Stack Developer Portfolio
+# Hassaan Azam — Full-Stack Developer Portfolio
 
 [![CI](https://github.com/H410M-H/portfolio/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/H410M-H/portfolio/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/portfolio?include_prereleases&style=flat-square)](https://github.com/H410M-H/portfolio/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/portfolio?style=flat-square)](https://github.com/H410M-H/portfolio/discussions)
-[![Live Portfolio](https://img.shields.io/badge/Live-portfolio--msns.vercel.app-6366f1?style=flat-square)](https://portfolio-msns.vercel.app)
+[![Live Portfolio](https://img.shields.io/badge/Live-web--production.syncbay.app-6366f1?style=flat-square)](https://web-production.syncbay.app)
 
-Personal full-stack developer portfolio featuring interactive 3D WebGL geometry (`Three.js` / `React Three Fiber`), smooth `Framer Motion` animations, and responsive `shadcn/ui` components.
+**Full-Stack Developer | Building Syncbay | MSNS Digital Ecosystem & LMS | Next.js, TypeScript, tRPC**
+
+Personal full-stack developer portfolio featuring interactive 3D WebGL geometry (`Three.js` / `React Three Fiber`), smooth `Framer Motion` animations, and responsive `shadcn/ui` components. Featured work includes [Syncbay](https://syncbay.app) (hybrid-compute PaaS), AegisPay (Raast-native payment platform, in development), and the MSNS digital ecosystem / LMS.
 
 ## 📸 Screenshot
 
@@ -24,7 +26,7 @@ Personal full-stack developer portfolio featuring interactive 3D WebGL geometry 
 | 3D Graphics | Three.js, React Three Fiber, Drei, Postprocessing |
 | Motion & UI | Framer Motion, Tailwind CSS, Radix UI, Lucide Icons |
 | Forms & Validation | React Hook Form, Zod |
-| Hosting | Vercel |
+| Hosting | Syncbay |
 
 ## 🚀 Getting Started
 

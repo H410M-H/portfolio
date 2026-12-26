@@ -15,26 +15,38 @@ interface EducationItem {
 export default function EducationSection() {
     const educationItems: EducationItem[] = [
         {
-          degree: "Lead Full Stack Developer",
-          institution: "MSNS-DEV",
+          degree: "Builder, Syncbay",
+          institution: "Syncbay (syncbay.app)",
           location: "Remote",
-          period: "2023 - Present",
-          description: "Leading the development of a comprehensive Learning & Revenue Management System.",
+          period: "Present",
+          description: "Building a hybrid-compute PaaS: Next.js/TypeScript/tRPC control plane on Vercel, AWS Aurora, EventBridge and Lambda, Cloudflare, and Polar/Stripe billing.",
           achievements: [
-            "Architected scalable infrastructure using Next.js, tRPC, Prisma",
-            "Built robust authentication and role-based access control",
-            "Integrated real-time analytics and reporting"
+            "Production control plane running on Vercel",
+            "AWS-backed data and job infrastructure (Aurora, EventBridge, Lambda)",
+            "Dual-rail billing with Polar and Stripe"
           ],
         },
         {
-          degree: "Product Developer",
-          institution: "Emochipk",
+          degree: "Full-Stack Developer, MSNS Digital Ecosystem & LMS",
+          institution: "M. S. Naz High School (MSNS) / MSNS-DEV",
+          location: "Remote",
+          period: "2023 - Present",
+          description: "Own the school's digital ecosystem end to end: public website (msns.edu.pk), LMS/ERP and admin tooling on Next.js, tRPC, Prisma and PostgreSQL, plus the bilingual Prospectus 2027-2028.",
+          achievements: [
+            "LMS live at lms.msns.edu.pk for staff and students",
+            "Authored requirements and architecture documentation for the LMS",
+            "Produced the print and digital school prospectus"
+          ],
+        },
+        {
+          degree: "Full-Stack Developer, Executive Mochi",
+          institution: "Executive Mochi (executivemochi.pk)",
           location: "Remote",
           period: "2022 - Present",
-          description: "Developing a GPT-4 powered content and product hunting tool.",
+          description: "Design and build the company's e-commerce platform on Next.js, tRPC, Prisma and PostgreSQL, covering catalog, inventory and orders.",
           achievements: [
-            "Implemented AI-driven product insights and sales forecasting",
-            "Engineered high-performance data processing pipelines with Python and Redis"
+            "Authored the product SRS and phased delivery plan",
+            "Designed a WhatsApp Business Catalog integration for the shop module"
           ],
         },
         {
@@ -51,7 +63,7 @@ export default function EducationSection() {
         },
         {
           degree: "Intermediate in Computer Science",
-          institution: "Quaid-e-Azam Divisional Public Scool & College",
+          institution: "Quaid-e-Azam Divisional Public School & College",
           location: "Gujranwala, Pakistan",
           period: "2010 - 2019",
           description: "Advanced placement courses in Computer Science, Mathematics, and Physics.",
@@ -77,7 +89,7 @@ export default function EducationSection() {
   return (
     <section id="education" className="py-20 bg-background/80 backdrop-blur-md">
       <div className="container">
-        <motion.h2 
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -86,7 +98,7 @@ export default function EducationSection() {
           Experience & Education Journey
         </motion.h2>
 
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -108,8 +120,8 @@ export default function EducationSection() {
                       <p className="text-muted-foreground text-sm">
                         {item.institution}
                       </p>
-                      <Badge 
-                        variant="outline" 
+                      <Badge
+                        variant="outline"
                         className="mt-3 bg-primary/5 text-primary border-primary/10"
                       >
                         {item.period}
@@ -131,7 +143,7 @@ export default function EducationSection() {
                         <h4 className="font-medium mb-3 text-primary">Key Achievements</h4>
                         <ul className="space-y-2">
                           {item.achievements.map((achievement, i) => (
-                            <li 
+                            <li
                               key={i}
                               className="flex items-start gap-2 text-sm text-muted-foreground"
                             >
