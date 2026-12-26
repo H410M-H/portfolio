@@ -56,9 +56,7 @@ export default function EducationSection() {
           period: "2020 - 2024",
           description: "Focused on Algorithms and System Architecture with minor in digital media & professional practices.",
           achievements: [
-            "Dean's List for academic excellence",
-            "Led the university's web development club",
-            "Completed internship at Google",
+            "Google \u201cAI for App Building\u201d course certificate via Coursera (completed Jul 10, 2026) \u2014 verify: coursera.org/verify/6RMR9ZQ0XT5D",
           ],
         },
         {
@@ -67,7 +65,7 @@ export default function EducationSection() {
           location: "Gujranwala, Pakistan",
           period: "2010 - 2019",
           description: "Advanced placement courses in Computer Science, Mathematics, and Physics.",
-          achievements: ["Valedictorian", "National Merit Scholar", "First place in State Coding Competition"],
+          
         },
       ]
   const containerVariants = {

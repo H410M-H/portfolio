@@ -92,6 +92,21 @@ export default function AboutSection() {
                 <span className="w-2 h-2 bg-current rounded-full" />
                 <span>Production on Vercel, AWS &amp; Cloudflare</span>
               </div>
+              <div className="flex items-center gap-3 text-indigo-300">
+                <span className="w-2 h-2 bg-current rounded-full" />
+                <span>
+                  Google &ldquo;AI for App Building&rdquo; course certificate via Coursera
+                  (completed Jul 10, 2026) —{" "}
+                  <a
+                    href="https://coursera.org/verify/6RMR9ZQ0XT5D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-white"
+                  >
+                    verify
+                  </a>
+                </span>
+              </div>
             </div>
 
             <a href="/Hassaan-Azam-CV.pdf" download="Hassaan-Azam-CV.pdf">
