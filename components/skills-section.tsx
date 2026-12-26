@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { motion } from "framer-motion"
-import { Code, Database, Layout, LineChart, Cloud, Shield, Smartphone, Cpu } from "lucide-react"
+import { Code, Database, Layout, Cloud, CreditCard, GraduationCap, ShoppingCart, FileText } from "lucide-react"
 import React from "react"
 
 interface SkillArea {
@@ -22,53 +22,53 @@ export default function SkillsSection() {
     development: [
       {
         title: "Frontend Development",
-        description: "Building responsive, accessible interfaces with modern frameworks.",
+        description: "Responsive, accessible interfaces with modern frameworks.",
         icon: <Layout className="h-8 w-8 text-primary" />,
-        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Redux"],
+        skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
       },
       {
         title: "Backend Development",
-        description: "Developing scalable server-side applications and APIs.",
+        description: "Type-safe APIs and data layers for production products.",
         icon: <Database className="h-8 w-8 text-primary" />,
-        skills: ["Node.js", "Express", "PostgreSQL", "MongoDB", "GraphQL", "REST API"],
+        skills: ["Node.js", "tRPC", "Prisma ORM", "PostgreSQL", "REST API Design", "Python"],
       },
       {
         title: "Full Stack Solutions",
-        description: "End-to-end development with seamless integration.",
+        description: "End-to-end ownership from schema design to deployment.",
         icon: <Code className="h-8 w-8 text-primary" />,
-        skills: ["MERN Stack", "JAMstack", "Serverless", "CI/CD", "Testing"],
+        skills: ["Next.js + tRPC", "TypeScript Monorepos", "CI/CD", "GitHub Actions"],
       },
       {
         title: "Cloud & DevOps",
-        description: "Cloud deployment and infrastructure management.",
+        description: "The platforms Syncbay and MSNS actually run on.",
         icon: <Cloud className="h-8 w-8 text-primary" />,
-        skills: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "Terraform"],
+        skills: ["Vercel", "AWS Aurora", "AWS EventBridge & Lambda", "Cloudflare", "Railway", "S3-compatible Storage"],
       },
     ],
     specialized: [
       {
-        title: "Data Visualization",
-        description: "Creating interactive data dashboards and visualizations.",
-        icon: <LineChart className="h-8 w-8 text-primary" />,
-        skills: ["D3.js", "Chart.js", "Tableau", "Data Processing", "Dashboards"],
+        title: "Payments & Billing",
+        description: "Subscription billing in production; Raast payments in development.",
+        icon: <CreditCard className="h-8 w-8 text-primary" />,
+        skills: ["Polar", "Stripe", "Subscriptions", "Raast (AegisPay, in development)"],
       },
       {
-        title: "Application Security",
-        description: "Implementing robust security measures.",
-        icon: <Shield className="h-8 w-8 text-primary" />,
-        skills: ["OAuth", "JWT", "HTTPS", "Encryption", "Security Audits"],
+        title: "LMS & Institutional Systems",
+        description: "School digital ecosystems, LMS/ERP and admin tooling.",
+        icon: <GraduationCap className="h-8 w-8 text-primary" />,
+        skills: ["LMS / ERP", "Admin Dashboards", "Role-Based Access", "Excel-to-JSON Pipelines"],
       },
       {
-        title: "Mobile Development",
-        description: "Cross-platform mobile applications.",
-        icon: <Smartphone className="h-8 w-8 text-primary" />,
-        skills: ["React Native", "Expo", "Mobile UI/UX", "Push Notifications"],
+        title: "E-Commerce",
+        description: "Catalog, inventory, orders and WhatsApp commerce.",
+        icon: <ShoppingCart className="h-8 w-8 text-primary" />,
+        skills: ["Catalog & Inventory", "Orders", "WhatsApp Business Catalog"],
       },
       {
-        title: "AI Integration",
-        description: "Incorporating ML capabilities into applications.",
-        icon: <Cpu className="h-8 w-8 text-primary" />,
-        skills: ["OpenAI API", "TensorFlow.js", "NLP", "Computer Vision"],
+        title: "Documentation & Publishing",
+        description: "Requirements, architecture docs and print-ready publications.",
+        icon: <FileText className="h-8 w-8 text-primary" />,
+        skills: ["SRS Authoring", "Architecture Documentation", "Print-Ready PDF Pipelines", "Flutter (Mobile)"],
       },
     ],
   }
@@ -91,7 +91,6 @@ export default function SkillsSection() {
 
   return (
     <section id="skills" className="py-20 bg-background/90 backdrop-blur-md relative">
-      {/* Gradient background overlay */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/10 to-purple-500/10 opacity-15" />
 
       <div className="container">

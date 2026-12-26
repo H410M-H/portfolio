@@ -10,7 +10,7 @@ interface HeroSectionProps {
   onNavigate: (section: string) => void
 }
 
-const roles = ["Full Stack Developer", "Product Engineer", "TypeScript Specialist", "Creative Technologist"]
+const roles = ["Full-Stack Developer", "Building Syncbay", "MSNS Digital Ecosystem & LMS", "Next.js, TypeScript, tRPC"]
 
 export default function HeroSection({ onNavigate }: HeroSectionProps) {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -26,6 +26,7 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
   return (
     <section className="relative h-screen flex items-center justify-center">
       <div className="container text-center">
+        <p className="mb-2 text-lg font-medium text-muted-foreground">Hassaan Azam</p>
         <h1 className="mb-4 min-h-[1.2em] text-4xl font-bold md:text-6xl" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.span
@@ -41,7 +42,7 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
           </AnimatePresence>
         </h1>
         <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-          Building modern web applications with cutting-edge technologies
+          Full-Stack Developer | Building Syncbay | MSNS Digital Ecosystem &amp; LMS | Next.js, TypeScript, tRPC
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Button onClick={() => onNavigate("projects")}>View Projects</Button>
